@@ -3,6 +3,18 @@
 
 A modern UI replacement addon for Final Fantasy XI (Ashita v4). XIUI replaces the default HUD elements with clean, customizable alternatives — all configurable in-game via `/xiui`.
 
+## About this fork
+
+This is a fork of [tirem/XIUI](https://github.com/tirem/XIUI), based on v1.8.5. It adds:
+
+- A fix for settings edits being saved to the wrong character profile after switching characters.
+- Status effects on Trusts in the party list and target bar.
+- An option to draw XIUI behind other addons' windows.
+
+Releases are built by this fork's GitHub Actions workflow.
+
+> **AI disclosure:** The changes in this fork were written with AI assistance (Anthropic's Claude) at my direction. The original addon is the work of its authors, credited above.
+
 # Announcing our latest version: XIUI+ (currently in Alpha testing)
 Rewritten from the ground up in C++ and can be found at our new repository: https://github.com/Team-XIUI/xiuiplus-releases
 
