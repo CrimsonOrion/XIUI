@@ -16,6 +16,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "tools/mob_data_sources.json"
+CORRECTIONS = ROOT / "tools/mob_data_corrections.json"
 OUTPUT = ROOT / "XIUI/data/mobs"
 LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 ELEMENTS = {
@@ -192,6 +193,12 @@ def compile_zone(document, species, jobs, immunities, detects):
     return names, indices
 
 
+def apply_corrections(names, indices, corrections):
+    """Overwrite fields on every record of a mob, by display name, where retail differs from the source."""
+    for record in list(names.values()) + list(indices.values()):
+        record.update(corrections.get(record["Name"], {}))
+
+
 def render_zone(names, indices, source):
     rows = []
     row_ids = {}
@@ -222,6 +229,7 @@ def generate(source, config, output):
     jobs = read_yaml(source / "data/enums/job.yaml")["values"]
     immunities = read_yaml(source / "data/enums/immunity.yaml")["values"]
     detects = read_yaml(source / "data/enums/detects.yaml")["values"]
+    corrections = json.loads(CORRECTIONS.read_text(encoding="utf-8")) if CORRECTIONS.exists() else {}
     files = {}
     count = 0
     for zone_name, zone_id in sorted(zones.items(), key=lambda entry: entry[1]):
@@ -230,6 +238,7 @@ def generate(source, config, output):
             continue
         document = load_document(source, relative, modules)
         names, indices = compile_zone(document, species, jobs, immunities, detects)
+        apply_corrections(names, indices, corrections.get(str(zone_id), {}))
         if indices:
             files[f"{zone_id}.lua"] = render_zone(names, indices, config)
             count += len(indices)

@@ -2,7 +2,7 @@ import tempfile
 from pathlib import Path
 import unittest
 
-from update_mob_data import compile_horizon, compile_zone, make_record, merge_attributes, merge_patch, module_roots
+from update_mob_data import apply_corrections, compile_horizon, compile_zone, make_record, merge_attributes, merge_patch, module_roots
 
 
 class MobDataTests(unittest.TestCase):
@@ -79,6 +79,16 @@ class MobDataTests(unittest.TestCase):
                 "# comment\nera/data\nera/data/abyssea\nphoenix/data/limbus\nphoenix/data/limbus\n")
             self.assertEqual([str(p.relative_to(root)).replace("\\", "/") for p in module_roots(root)],
                              ["modules/era/data", "modules/era/data/abyssea", "modules/phoenix/data/limbus"])
+
+    def test_corrections_overwrite_every_record_of_a_mob(self):
+        names = {"Perfidious Crab": {"Name": "Perfidious Crab", "Aggro": True, "Sound": True}}
+        indices = {1: {"Name": "Perfidious Crab", "Aggro": True, "Sound": True},
+                   2: {"Name": "Vorst Gnat", "Aggro": False, "Sound": False}}
+        apply_corrections(names, indices, {"Perfidious Crab": {"Aggro": False}})
+        self.assertFalse(names["Perfidious Crab"]["Aggro"])
+        self.assertFalse(indices[1]["Aggro"])
+        self.assertTrue(indices[1]["Sound"])
+        self.assertEqual(indices[2], {"Name": "Vorst Gnat", "Aggro": False, "Sound": False})
 
 
 if __name__ == "__main__":
