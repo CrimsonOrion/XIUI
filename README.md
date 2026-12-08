@@ -16,7 +16,7 @@ Releases are built by this fork's GitHub Actions workflow.
 > **AI disclosure:** The changes in this fork were written with AI assistance (Anthropic's Claude) at my direction. The original addon is the work of its authors, credited above.
 
 # Announcing our latest version: XIUI+ (currently in Alpha testing)
-Rewritten from the ground up in C++ and can be found at our new repository: https://github.com/Team-XIUI/xiuiplus-releases
+Rewritten from the ground up in C++ and can be found at our new repository: [https://github.com/Team-XIUI/XIUIplus/releases/](https://github.com/Team-XIUI/XIUIplus/releases/)
 
 The current version here will be receiving a few more updates before being archived as we move our focus exclusively onto XIUI+.
 
