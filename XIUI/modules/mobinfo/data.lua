@@ -127,19 +127,28 @@ mobdata.GetMobInfo = function(mobName, entityIndex)
         return nil;
     end
 
+    local spacedName = (string.gsub(mobName, '_', ' '));
+    local nameData = nil;
+    if zoneData.Names ~= nil then
+        nameData = zoneData.Names[mobName] or zoneData.Names[spacedName];
+    end
+
     -- Try index lookup first for spawn-specific data (more accurate job info)
     if entityIndex ~= nil and zoneData.Indices ~= nil then
         local indexData = zoneData.Indices[entityIndex];
         if indexData ~= nil then
-            return indexData;
+            -- The game's spawn slots can be offset from the data's, which puts another mob's record at
+            -- this index. When the record is for a different mob and this one is known by name, the
+            -- name wins.
+            local sameMob = (indexData.Name == nil) or (indexData.Name == mobName) or (indexData.Name == spacedName);
+            if sameMob or nameData == nil then
+                return indexData;
+            end
         end
     end
 
     -- Fall back to name lookup
-    if zoneData.Names == nil then
-        return nil;
-    end
-    return zoneData.Names[mobName] or zoneData.Names[string.gsub(mobName, '_', ' ')];
+    return nameData;
 end
 
 --[[
